@@ -1,0 +1,19 @@
+# data: inputs and everything the notebooks build (keep the folder skeleton only)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+
+# results written by the notebooks (regenerated)
+reports/*/*
+!reports/*/.gitkeep
+runs/
+
+# python / jupyter / system
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+._*
+.idea/
+.vscode/
