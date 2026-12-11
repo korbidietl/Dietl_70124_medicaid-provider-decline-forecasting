@@ -1,4 +1,4 @@
-"""Notebook 52: descriptive context checks on the model table (nothing is modelled, nothing is refitted).
+"""Notebook 22: descriptive context checks on the model table (nothing is modelled, nothing is refitted).
 
 Tables:
   1. prevalence of the primary label by origin month

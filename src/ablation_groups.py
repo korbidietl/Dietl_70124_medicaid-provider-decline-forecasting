@@ -1,11 +1,11 @@
-"""Ablation of the external data by group (notebook 33) and availability of every external feature at the prediction date.
+"""Ablation of the external data by group (notebook 14) and availability of every external feature at the prediction date.
 
 The five external families are grouped as follows:
   provider characteristics   nppes   (entity type, taxonomy family, NPI age, ...)
   geography                  county, ctx   (county deprivation / vulnerability / density; HPSA, MUA, health-center sites, community resilience)
   peer utilization trends    peer    (trend of comparable clinicians: same specialty, same state; own trend minus peer trend)
   state enrollment context   context (state-month Medicaid / CHIP enrollment dynamics, lagged 2 months)   [other]
-Own history (A + B + hist + group + code = 'ref') is always in the model. All runs: same rows (nppes_ok and county_ok), tuned XGBoost (parameters of notebook 18, negatives
+Own history (A + B + hist + group + code = 'ref') is always in the model. All runs: same rows (nppes_ok and county_ok), tuned XGBoost (parameters of notebook 11, negatives
 undersampled 1:10), several seeds; scores of the seeds are averaged before the paired clinician bootstrap.
   add-one      ref + one group                 compared with ref
   leave-one-out all external minus one group     compared with ref + all external

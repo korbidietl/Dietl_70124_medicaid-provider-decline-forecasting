@@ -1,9 +1,9 @@
-"""Kept vs excluded rows when an NPPES record and a county are required (notebook 32).
+"""Kept vs excluded rows when an NPPES record and a county are required (notebook 23).
 
-The external feature families need an NPPES record (nppes_ok) and a county (county_ok); notebooks 22, 23 and 33 use only clinician-months where both exist
+The external feature families need an NPPES record (nppes_ok) and a county (county_ok); notebooks 13, 15 and 14 use only clinician-months where both exist
 ('kept'); the rest is 'excluded'.
 This module compares kept and excluded rows: size of the exclusion, why rows drop out, decline rate, size of the clinicians, sector, state, and how a model that does NOT use
-external features (tuned XGBoost of notebook 18) ranks the two groups. Also a check that the hash bucket of a clinician can be recomputed.
+external features (tuned XGBoost of notebook 11) ranks the two groups. Also a check that the hash bucket of a clinician can be recomputed.
 """
 import duckdb
 import numpy as np

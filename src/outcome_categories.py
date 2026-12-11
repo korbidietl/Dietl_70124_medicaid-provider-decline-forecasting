@@ -1,6 +1,6 @@
-"""Suppression-aware outcome categories of the decline rows (notebook 35).
+"""Suppression-aware outcome categories of the decline rows (notebook 27).
 
-Rule-based classification of the decline rows (y = 1) into three categories, using only quantities that can be computed from the data (notebook 34):
+Rule-based classification of the decline rows (y = 1) into three categories, using only quantities that can be computed from the data (notebook 26):
   (a) observed decline                       none of the criteria below applies
   (b) potentially reporting-affected         C1 baseline exposure: >= 40% of the baseline year's claim lines sit in cells below 24 lines (a true 50% decline would then
                                                  already be published as a drop of 70% or more), OR

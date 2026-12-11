@@ -17,3 +17,11 @@ FIGURES = ROOT / "reports" / "figures"
 TABLES = ROOT / "reports" / "tables"
 
 SEED = 42
+
+
+def tuned_model(run):
+    """Name of the tuned model of notebook 11 for a run folder, e.g. 'B_hist_group_code_p5' -> 'S3 tuned xgboost C1'.
+    Read from reports/imbalance_ablation/<run>/step3_best_params.json (family and variant of the step-2 winner)."""
+    import json
+    best = json.loads((ROOT / "reports" / "imbalance_ablation" / run / "step3_best_params.json").read_text())
+    return f"S3 tuned {best['family']} {best['variant']}"

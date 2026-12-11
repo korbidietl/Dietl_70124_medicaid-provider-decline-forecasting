@@ -1,4 +1,4 @@
-"""COVID market adjustment, quick version (notebooks 24/25).
+"""COVID market adjustment, quick version (notebooks 16/18).
 
 The market-wide drop of claims in Mar-Jun 2020 is not clinician-specific. Adjustment of the monthly clinician activity table (5% sample):
   national level per month M(m) = sum of cl_total over all sampled clinicians
@@ -7,7 +7,7 @@ The market-wide drop of claims in Mar-Jun 2020 is not clinician-specific. Adjust
 -> the shock disappears, every clinician's own deviation from the market stays. Clinicians with 0 claims stay at 0. Counts of distinct codes /
 billing NPIs and the mix shares are not changed. The panel, features and target are then rebuilt from the adjusted table (SQL part of notebook 01 run
 on a copy with file tag '_p5c'), so the target is also market-adjusted. Validation and test labels do not change (their windows start after 2021-02).
-Comparison (notebook 25): B + hist, tuned XGBoost (parameters of notebook 18, negatives undersampled 1:10), original vs adjusted training data,
+Comparison (notebook 18): B + hist, tuned XGBoost (parameters of notebook 11, negatives undersampled 1:10), original vs adjusted training data,
 same validation / test rows. The group and code families (built from the raw spending file) are not part of the quick test.
 """
 import shutil
@@ -52,7 +52,7 @@ def adjust_activity(act_in, act_out, enr_in, enr_out, fig_path):
 
 
 def build_hist(panel, model_any, out):
-    """Family 'hist' (24-month memory, season-adjusted trend) from a panel: same SQL as notebook 11 cell 3, for the adjusted panel."""
+    """Family 'hist' (24-month memory, season-adjusted trend) from a panel: same SQL as notebook 03 cell 3, for the adjusted panel."""
     con = duckdb.connect()
     con.execute(f"CREATE OR REPLACE TABLE keys AS SELECT DISTINCT provider_id AS u, month FROM read_parquet('{model_any}')")
     con.execute(f"""COPY (

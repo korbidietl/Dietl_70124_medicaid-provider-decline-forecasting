@@ -1,9 +1,9 @@
-"""Descriptives and composition of the outcome categories (notebook 37).
+"""Descriptives and composition of the outcome categories (notebook 29).
 
 A1 reference levels of claim lines per servicing-NPI month | A2 claim lines per HCPCS code and per number of codes | A3 distribution of the size bands |
 Q4 pauses between service months of clinicians with intermittent service | Q5 composition of category (c) and recall of the model by part |
 Q6 size bands per outcome category.
-Data: panel (gap-free monthly grid, unit = servicing NPI, billing NPI if none), spending file (cells), classified rows of notebook 35, stored scores of notebook 18.
+Data: panel (gap-free monthly grid, unit = servicing NPI, billing NPI if none), spending file (cells), classified rows of notebook 27, stored scores of notebook 11.
 """
 import duckdb
 import matplotlib.pyplot as plt

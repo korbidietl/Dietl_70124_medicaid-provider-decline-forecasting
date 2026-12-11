@@ -1,4 +1,4 @@
-"""Notebook 53: sanity check of the unit definition (servicing NPI; billing NPI as fallback). Descriptive, nothing is modelled.
+"""Notebook 31: sanity check of the unit definition (servicing NPI; billing NPI as fallback). Descriptive, nothing is modelled.
 
 Assumption of the thesis: a cell without servicing NPI is a clinician who bills under his or her own NPI (billing NPI = servicing NPI).
 Check: for the billing NPIs that have cells without servicing NPI ("billing-only cells"), how many also appear in other cells with servicing NPIs that differ from the billing NPI?

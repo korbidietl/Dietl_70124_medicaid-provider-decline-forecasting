@@ -1,6 +1,6 @@
-"""Evaluation of the stored scores under the outcome scenarios of notebook 35 (notebook 36).
+"""Evaluation of the stored scores under the outcome scenarios of notebook 27 (notebook 28).
 
-Stored scores of notebook 18 (naive rule, logistic regression, original XGBoost, tuned XGBoost; no refit), test rows, evaluated under the outcome scenarios of notebook 35
+Stored scores of notebook 11 (naive rule, logistic regression, original XGBoost, tuned XGBoost; no refit), test rows, evaluated under the outcome scenarios of notebook 27
 (categories (a) observed, (b) potentially reporting-affected, (c) unresolved; criteria C0-C4):
   S0 original label | S1 robust-baseline rows only (no C1, no C0) | S2b declines (b) removed | S2 declines (b, c) removed (observed declines only) |
   S3b (b) relabelled as non-declines | S3 (b, c) relabelled as non-declines (worst case) | S4 = S1 and S2
@@ -15,9 +15,10 @@ import pandas as pd
 from sklearn.metrics import average_precision_score
 
 from src.eval_report import Boot, volume_table
+from src.paths import tuned_model
 from src.target_eda import C
 
-MODELS = {"naive rule": "B0 naive rule (-trend_3_12)", "logistic regression": "REF logistic L2 (notebook 02)", "original XGBoost": "S2 xgboost A", "tuned XGBoost": "S3 tuned xgboost C1"}
+MODELS = {"naive rule": "B0 naive rule (-trend_3_12)", "logistic regression": "REF logistic L2 (notebook 02)", "original XGBoost": "S2 xgboost A", "tuned XGBoost": None}   # None = tuned model of the run (src/paths.py: tuned_model)
 LABELS = ["50-100", "100-500", "500-1000", "> 1000"]
 S_ALL = ["S0 original label", "S1 robust-baseline rows only", "S2b declines (b) removed", "S2 declines (b, c) removed", "S3b (b) relabelled as non-declines",
          "S3 (b, c) relabelled as non-declines", "S4 robust rows and declines (b, c) removed"]
@@ -32,6 +33,7 @@ def load(cat_path, scores_dir, panel_path, split="test"):
     r["month"] = pd.to_datetime(r.month)
     d = d.merge(r, on=["provider_id", "month"], how="left")
     for lab, stem in MODELS.items():
+        stem = stem or tuned_model(scores_dir.name)
         sc = pd.read_parquet(scores_dir / f"{stem}.parquet", columns=["provider_id", "month", "score"])
         sc["month"] = pd.to_datetime(sc.month)
         d = d.merge(sc.rename(columns={"score": f"s_{lab}"}), on=["provider_id", "month"], how="left")
@@ -163,7 +165,7 @@ def plot_sensitivity(ev, rc, sz, path):
                    fmt="o", ls=ls, color=C["aqua"], capsize=2, label=sname)
     a.set(xticks=range(4), xticklabels=LABELS, xlabel="baseline claim lines per month", ylabel="lift@10% within the size group", title="tuned XGBoost: ranking quality by clinician size")
     a.legend(fontsize=7)
-    fig.text(0.01, -0.01, "Test rows, stored scores, 5% sample; clinician-cluster bootstrap intervals. Scenarios: see notebook 35 (b = potentially reporting-affected, c = unresolved).", fontsize=8, color="#444")
+    fig.text(0.01, -0.01, "Test rows, stored scores, 5% sample; clinician-cluster bootstrap intervals. Scenarios: see notebook 27 (b = potentially reporting-affected, c = unresolved).", fontsize=8, color="#444")
     fig.tight_layout()
     fig.savefig(path, dpi=130, bbox_inches="tight")
     plt.close(fig)

@@ -1,6 +1,6 @@
-"""Does the COVID-window bump in the training labels hurt out-of-sample ranking? (notebook 27)
+"""Does the COVID-window bump in the training labels hurt out-of-sample ranking? (notebook 19)
 
-Same model as notebook 25 (B + hist features, tuned XGBoost of notebook 18, negatives undersampled 1:10, several seeds) fitted on different TRAINING sets of the
+Same model as notebook 18 (B + hist features, tuned XGBoost of notebook 11, negatives undersampled 1:10, several seeds) fitted on different TRAINING sets of the
 ORIGINAL model table; validation (2022) and test (2023-07 ..) rows are identical in every variant, so differences come only from the training data.
 Variants
   original         all training origins (reference)

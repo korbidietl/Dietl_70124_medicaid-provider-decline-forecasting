@@ -1,4 +1,4 @@
-"""Extreme-imbalance pipeline (notebook 18), following the cumulative framework of Villanueva-Garcia, Moral-Arce & Garcia Villalba
+"""Extreme-imbalance pipeline (notebook 11), following the cumulative framework of Villanueva-Garcia, Moral-Arce & Garcia Villalba
 ("A cumulative, pipeline-oriented framework for extreme imbalanced classification").
 
 Steps: 0 protocol | 1 baselines (naive rule, elastic-net logistic) | 2 imbalance comparison (no weighting, class weights,

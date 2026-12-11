@@ -1,6 +1,6 @@
-"""Operational evaluation under a monthly screening budget and within-group performance of the decline model (notebook 44).
+"""Operational evaluation under a monthly screening budget and within-group performance of the decline model (notebook 32).
 
-Model: the tuned own-history XGBoost of notebook 18 (stored scores, label = sustained 70% decline). Nothing is refitted here.
+Model: the tuned own-history XGBoost of notebook 11 (stored scores, label = sustained 70% decline). Nothing is refitted here.
 A  operational evaluation: every test month the top share (5% / 10%) of that month's eligible rows is flagged under four rankings:
      risk (model score) | size (baseline claim lines per month) | risk x size (score x baseline lines = expected loss, up to a constant) | random (mean of 20 draws)
    Events are EPISODES: consecutive monthly origins of one clinician with y = 1 form one episode (repeated months of the same decline are not independent events).

@@ -2,10 +2,10 @@
 
 Run from the project root:  python -m src.large_model --pct 80 --built 80 --seeds 42 --deadline <epoch> --run-dir runs/large_xxx
 
-Same specification as the 5% run (notebook 23), only the data handling is different so that 60-80% of all clinicians fit into 16 GB of RAM:
+Same specification as the 5% run (notebook 15), only the data handling is different so that 60-80% of all clinicians fit into 16 GB of RAM:
   * rows = clinician-months with an NPPES record and a county match (analysis rows), train / val / test origins of the chosen sample (hash(provider_id) % 100 < pct;
     nested samples: tables built at `--built` can be filtered to any smaller pct, peer features keep the definition of the built sample);
-  * features: reference = B + hist + group + code; external = + nppes, peer, context, county, ctx (as notebook 23); same one-hot Design as the 5% run (levels from ALL
+  * features: reference = B + hist + group + code; external = + nppes, peer, context, county, ctx (as notebook 15); same one-hot Design as the 5% run (levels from ALL
     training rows) and same preprocessing as feature_map.load_table, but streamed from DuckDB in chunks (float32);
   * XGBoost models train on undersampled rows only (all positives + `ratio` x negatives, the negatives are chosen inside DuckDB by hash, so the full training matrix never
     exists); the early-stopping set is a deterministic random subsample (--es-rows) of the validation rows; validation / test matrices are written once to disk (.npy)

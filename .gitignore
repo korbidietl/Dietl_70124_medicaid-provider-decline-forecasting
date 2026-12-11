@@ -1,19 +1,30 @@
-# data: inputs and everything the notebooks build (keep the folder skeleton only)
-data/raw/*
-data/interim/*
-data/processed/*
-!data/*/.gitkeep
+# Output folders: only the folder structure is tracked (one .gitkeep per folder), never the contents.
 
-# results written by the notebooks (regenerated)
-reports/*/*
-!reports/*/.gitkeep
-runs/
+# data: inputs (raw) and everything the notebooks build (interim, processed)
+/data/*
+!/data/*/
+/data/*/*
+!/data/*/.gitkeep
 
-# python / jupyter / system
+# results: summaries, tables, figures, thesis figures and the model report folders
+/reports/*
+!/reports/*/
+/reports/*/*
+!/reports/*/.gitkeep
+
+# run logs of run_large.py
+/runs/
+
+# python / jupyter
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
+
+# system and IDE
 .DS_Store
 ._*
 .idea/
 .vscode/
+
+# local settings
+.env

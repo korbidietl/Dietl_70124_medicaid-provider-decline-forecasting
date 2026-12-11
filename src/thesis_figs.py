@@ -662,10 +662,10 @@ def fig_44(c):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# 24_covid_adjust: claim lines per month, original and market-adjusted (5% clinician sample, notebook 24); one panel
+# 24_covid_adjust: claim lines per month, original and market-adjusted (5% clinician sample, notebook 16); one panel
 # ---------------------------------------------------------------------------------------------------------------------
 def monthly_covid_series(c):
-    """claim lines per month of the 5% clinician sample, original and market-adjusted; recomputed once from the interim activity tables (notebook 24) and cached as csv."""
+    """claim lines per month of the 5% clinician sample, original and market-adjusted; recomputed once from the interim activity tables (notebook 16) and cached as csv."""
     p = c.tables / "24_monthly_series_p5.csv"
     if p.exists():
         return pd.read_csv(p, parse_dates=["month"])

@@ -1,10 +1,10 @@
-"""Final combined run (notebook 23): external data + tuned XGBoost + voting + validation-tuned thresholds, with a control without external data.
+"""Final combined run (notebook 15): external data + tuned XGBoost + voting + validation-tuned thresholds, with a control without external data.
 
-Two feature sets on the same rows (clinician-months with an NPPES record and a county, as notebook 22):
+Two feature sets on the same rows (clinician-months with an NPPES record and a county, as notebook 13):
   ref      = B + hist + group + code
   ref+ext5 = ref + nppes + peer + context + county + ctx
-For each set five base learners: XGBoost (best imbalance variant of notebook 18, default parameters), tuned XGBoost (Optuna parameters of notebook 18,
-negatives undersampled 1:10), LightGBM (best variant), Random Forest (negatives undersampled 1:10), elastic-net logistic (best grid point of notebook 18);
+For each set five base learners: XGBoost (best imbalance variant of notebook 11, default parameters), tuned XGBoost (Optuna parameters of notebook 11,
+negatives undersampled 1:10), LightGBM (best variant), Random Forest (negatives undersampled 1:10), elastic-net logistic (best grid point of notebook 11);
 then voting (mean logit and mean rank) over the five. Every model: PR-AUC, lift, ROC-AUC, Brier and threshold metrics (F1, F2, G-Mean, balanced accuracy,
 MCC) at the default threshold 0.5 and at thresholds tuned on validation, with clinician-cluster bootstrap CIs on test; paired gains for the key comparisons.
 Scores are stored in data/processed/23_scores. One seed.

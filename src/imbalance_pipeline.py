@@ -1,5 +1,5 @@
-"""Steps 0-5 of the extreme-imbalance pipeline (notebook 18). Each step reads what it needs from the stored results / scores,
-so steps can be run in separate sessions. Parameters live in notebook 18 (cfg dict)."""
+"""Steps 0-5 of the extreme-imbalance pipeline (notebook 11). Each step reads what it needs from the stored results / scores,
+so steps can be run in separate sessions. Parameters live in notebook 11 (cfg dict)."""
 import json
 
 import numpy as np
@@ -43,7 +43,7 @@ class Ctx:
 # ---------------------------------------------------------------------------------------------------------------------
 def step0_protocol(ctx, extra=()):
     c = ctx.cfg
-    L = ["# Protocol: extreme-imbalance pipeline (notebook 18)", "",
+    L = ["# Protocol: extreme-imbalance pipeline (notebook 11)", "",
          "Framework: Villanueva-Garcia, Moral-Arce & Garcia Villalba, cumulative pipeline for extreme imbalanced classification.", "",
          "## Data", f"- feature set: {c['fs']} = {len(ctx.num)} numeric/binary + {len(ctx.cat)} categorical features ({', '.join(ctx.cat)})",
          f"- sample: {c['sample_pct']}% of clinicians (hash of the unit id); unit = servicing NPI (billing NPI if none) x origin month",
@@ -61,7 +61,7 @@ def step0_protocol(ctx, extra=()):
          "- selection (hyperparameters, early stopping, threshold, isotonic calibration, winner): validation only",
          "- trees: missing values kept (native handling), categories one-hot, month_of_year numeric; logistic: signed log, "
          "median imputation + missing indicator, standardisation, one-hot",
-         "- reference rows: L2 logistic regression (scores of notebook 02, read from data/processed if the file exists) and XGBoost variant A "
+         "- reference rows: L2 logistic regression (scores of notebook 10, read from data/processed if the file exists) and XGBoost variant A "
          "(default hyperparameters)", ""]
     L += list(extra)
     (c["out_dir"] / "protocol.md").write_text("\n".join(L))

@@ -1,4 +1,4 @@
-"""Outcome-category decomposition of the stored scores (notebook 49). Nothing is refitted and nothing is excluded.
+"""Outcome-category decomposition of the stored scores (notebook 36). Nothing is refitted and nothing is excluded.
 
 Alerts of the screening score of the original model (primary 70% definition) by outcome category, on the same prediction dates, the same eligible population
 and the same monthly screening budget.
@@ -18,7 +18,7 @@ Per category j (and for the original positives O1+O2+O3 together), on the full p
   lift@10%        alert share / prevalence = precision in the category / its prevalence
   recall@10%      share of the category's rows that are flagged
   event recall    share of the category's ONSET events flagged; onset = row of the category whose previous consecutive eligible origin is not positive (same definition as the first-origin rows
-                  of notebooks 29 / 45); the flag is the flag of that origin row
+                  of notebooks 25 / 35); the flag is the flag of that origin row
 Uncertainty: clinician-cluster bootstrap (resample clinicians with all their rows), identical resamples for every model; the flags are those of the observed population (the budget is defined on it),
 only the clinician weights change.
 """

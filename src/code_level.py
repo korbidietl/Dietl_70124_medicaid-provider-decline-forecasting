@@ -1,4 +1,4 @@
-"""Code level: does suppression remove single HCPCS codes while the others hold, or do the codes of a clinician decline together? (notebook 40)
+"""Code level: does suppression remove single HCPCS codes while the others hold, or do the codes of a clinician decline together? (notebook 30)
 
 Cells of the source file: servicing NPI (unit) x billing NPI x HCPCS code x month; a cell is published only with >= 12 claim lines. A clinician-month with several codes (or several
 billing NPIs) has several cells, each of which can drop below the floor on its own.
@@ -9,7 +9,7 @@ Panels:
   4 observed: share of the codes of the origin month that are still published k months later (first-origin declines vs a sample of non-declines; clinician-months with >= 2 codes)
   5 observed: joint behaviour of the two largest codes in t+4..t+6 (gone = no published lines in the three months)
   6 observed: for declines whose codes are all gone by t+6, the spread between the first and the last code that disappears
-5% sample; origin rows of notebook 35 (first-origin declines = y = 1 and previous month not positive; non-decline sample = y = 0, first-origin rows).
+5% sample; origin rows of notebook 27 (first-origin declines = y = 1 and previous month not positive; non-decline sample = y = 0, first-origin rows).
 """
 import duckdb
 import matplotlib.pyplot as plt

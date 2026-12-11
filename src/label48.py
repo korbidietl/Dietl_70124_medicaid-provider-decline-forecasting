@@ -1,4 +1,4 @@
-"""Notebook 48: the full modelling programme on the all-months label (decline of at least 50% in which the clinician keeps billing in every month of t+4..t+6).
+"""Notebook 34: the full modelling programme on the all-months label (decline of at least 50% in which the clinician keeps billing in every month of t+4..t+6).
 
 Target (binary): y = 1 for outcome class 1 (original conditions AND every one of t+4, t+5, t+6 above zero), y = 0 for class 0 (no decline); rows of class 2 (intermittent decline) and class 3
 (complete stop) are NOT in the model table of this label ("clean table"); they are kept in a second table ("excluded table") that is only used for the evaluation in which the model also has to
@@ -7,7 +7,7 @@ score them (stops and pauses counted as negatives = lower bound, as positives = 
 This module holds what is new; the pipeline itself (imbalance steps, levels 3-6, feature-set screening, external ablation) is reused unchanged from src/imbalance*.py, src/featuresets.py and
 src/ablation_groups.py and simply pointed at the new model table:
   build_tables          clean / excluded model tables, split and monthly prevalence tables and figure
-  run_config_ablation   leave-one-family-out ablation of the OWN features (which history features still matter once stops are excluded) with the same protocol as notebook 33
+  run_config_ablation   leave-one-family-out ablation of the OWN features (which history features still matter once stops are excluded) with the same protocol as notebook 14
   importance_compare    permutation / SHAP importance of the tuned model under the new label next to the original label
   select_composite      composite feature set from the learnings (rule on VALIDATION PR-AUC only, documented in the output)
   run_composite         final models (five base learners x three seeds, seed-averaged, mean-logit voting) for ref / composite / ref+ext5, evaluated on clean rows (headline),
@@ -420,7 +420,7 @@ def run_composite(model_path, excl_path, suffix, params_path, results_csv, enet_
 
 
 def _raw_lists(spec):
-    """numeric / categorical column names (before the month_of_year -> month_num conversion) of a (families, dropped features) set, for the elastic-net preprocessing of notebook 02."""
+    """numeric / categorical column names (before the month_of_year -> month_num conversion) of a (families, dropped features) set, for the elastic-net preprocessing of notebook 10."""
     fams, drop = spec
     num, cat = fmap.run_features(list(fams))
     return [f for f in num if f not in drop], [f for f in cat if f not in drop]

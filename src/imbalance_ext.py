@@ -1,4 +1,4 @@
-"""Levels 1-6 completion of the imbalance framework (notebook 20). Reuses src/imbalance.py and src/imbalance_pipeline.py unchanged.
+"""Levels 1-6 completion of the imbalance framework (notebook 12). Reuses src/imbalance.py and src/imbalance_pipeline.py unchanged.
 
 Step 1  threshold analysis of ALL stored models (default 0.5, F1/F2/G-Mean/BA-optimal tuned on validation): F1, F2, BA, G-Mean, MCC + bootstrap CIs
 Step 2  Level 3/4: SMOTENC (hybrid with undersampling, and alone), imputed-data control, focal loss, hybrid loss (weighted BCE + focal)
@@ -434,7 +434,7 @@ def _vote(sc, keys, kind):
 
 
 def step6_voting_tuned(ctx):
-    """Voting with the tuned XGBoost (step 3 of notebook 18): (a) it replaces the untuned XGBoost in the four-base vote, (b) it is added as a fifth base.
+    """Voting with the tuned XGBoost (step 3 of notebook 11): (a) it replaces the untuned XGBoost in the four-base vote, (b) it is added as a fifth base.
     Both as mean logit and mean rank; paired gains vs the tuned XGBoost alone and vs the four-base vote of step 5 (same kind)."""
     c, store = ctx.cfg, ctx.store
     bases = _best_bases(ctx)
@@ -442,7 +442,7 @@ def step6_voting_tuned(ctx):
     tuned = f"S3 tuned {w['family']} {w['variant']}"
     names = {"xgboost": bases["xgboost"]["model"], "tuned xgboost": tuned, "lightgbm": bases["lightgbm"]["model"],
              "random forest": "S4 random forest", "elastic net": "B1 elastic-net logistic"}
-    assert all(store.has_scores(n) for n in names.values()), "scores missing: run notebook 18 (step 3) and notebook 20 step 3 first"
+    assert all(store.has_scores(n) for n in names.values()), "scores missing: run notebook 11 (step 3) and notebook 12 step 3 first"
     sc = {k: store.load_scores(n) for k, n in names.items()}
     sets = {"tuned XGB replaces XGB": ["tuned xgboost", "lightgbm", "random forest", "elastic net"],
             "5 bases incl. tuned XGB": ["xgboost", "tuned xgboost", "lightgbm", "random forest", "elastic net"]}
@@ -477,8 +477,8 @@ def step6_voting_tuned(ctx):
 # ---------------------------------------------------------------------------------------------------------------------
 def write_protocol(ctx):
     c = ctx.cfg
-    L = ["# Protocol addendum: levels 3-6 completed (notebook 20)", "",
-         "Same data, split, seed, metric function (src/imbalance.py) and bootstrap resamples as notebook 18. Validation is used for every choice.", "",
+    L = ["# Protocol addendum: levels 3-6 completed (notebook 12)", "",
+         "Same data, split, seed, metric function (src/imbalance.py) and bootstrap resamples as notebook 11. Validation is used for every choice.", "",
          "## Step 1: threshold analysis of all stored models",
          "- thresholds tuned on validation: F1-optimal, F2-optimal, G-Mean-optimal (sqrt(recall x specificity)), balanced-accuracy-optimal; plus the default threshold 0.5 "
          "(not for the naive rule). Applied unchanged to test. 95% CIs for F1, F2, BA, G-Mean by clinician-cluster bootstrap.", "",

@@ -44,7 +44,7 @@ EXTERNAL = {
                      "bill_vol_shrinking", "bill_top_trend", "top_bill_silent"],
              "cat": [],
              "on": "m.provider_id = {f}.provider_id AND m.month = {f}.month"},
-    # notebook 11: longer own history (24 months, same season last year), the clinician's current billing group, national trend of the clinician's HCPCS codes
+    # notebook 03: longer own history (24 months, same season last year), the clinician's current billing group, national trend of the clinician's HCPCS codes
     "hist": {"num": ["cl_mean_24", "level_12_vs_prev12", "yoy_3", "trend_lag12", "trend_adj", "peak_gap_24"], "cat": [],
              "on": "m.provider_id = {f}.provider_id AND m.month = {f}.month"},
     "group": {"num": ["g_cl_mean_12", "g_trend", "g_trend_excl", "trend_vs_group", "g_unit_share", "g_n12", "g_left_share", "g_new_share",
@@ -52,18 +52,18 @@ EXTERNAL = {
               "on": "m.provider_id = {f}.provider_id AND m.month = {f}.month"},
     "code": {"num": ["code_trend_w", "code_trend_top", "code_shrink_share", "code_cover", "trend_vs_code"], "cat": [],
              "on": "m.provider_id = {f}.provider_id AND m.month = {f}.month"},
-    # notebook 12: county of the clinician (HUD bridge) with ADI / SVI and provider density. Static per clinician. No county = mostly NPIs deactivated by 2026 -> rows dropped (ok)
+    # notebook 07: county of the clinician (HUD bridge) with ADI / SVI and provider density. Static per clinician. No county = mostly NPIs deactivated by 2026 -> rows dropped (ok)
     "county": {"num": ["county_weight", "adi_natrank_median", "adi_iqr", "svi_overall", "svi_t1", "svi_t2", "svi_t3", "svi_t4", "county_npis"],
                "cat": [], "ok": "county_ok"},
-    # notebook 14: clinician age from the CMS DAC graduation year (+27.5 = assumed age at graduation); no plausible year = dropped (survivorship: retired clinicians may be missing from the 2026 snapshot)
+    # feature-map family (table not built in this repository; not used by the models): clinician age from the CMS DAC graduation year (+27.5 = assumed age at graduation); no plausible year = dropped (survivorship: retired clinicians may be missing from the 2026 snapshot)
     "dac": {"num": ["age_est"], "cat": [],
             "derived": {"age_est": "year(m.month) + (month(m.month) - 1) / 12.0 - {f}.grd_yr + 27.5"},
             "ok": "dac_ok"},
-    # notebook 16: county-month context (HRSA shortage areas, MUA/P, FQHC sites, CRE); the county row filter of family "county" applies (needs)
+    # notebook 08: county-month context (HRSA shortage areas, MUA/P, FQHC sites, CRE); the county row filter of family "county" applies (needs)
     "ctx": {"num": ["hpsa_pc_score", "hpsa_pc_n", "hpsa_dh_score", "hpsa_dh_n", "hpsa_mh_score", "hpsa_mh_n", "mua_n", "mua_imu_min",
                     "fqhc_sites", "fqhc_npi", "cre_pred3", "cre_pred0"], "cat": [],
             "on": "m.provider_id = {f}.provider_id AND m.month = {f}.month", "needs": ["county"]},
-    # notebook 11: national paid per claim line of the clinician's HCPCS codes over time (price pattern)
+    # notebook 03: national paid per claim line of the clinician's HCPCS codes over time (price pattern)
     "price": {"num": ["price_trend_w", "price_yoy_w", "price_trend_top", "price_fall_share", "price_cover"], "cat": [],
               "on": "m.provider_id = {f}.provider_id AND m.month = {f}.month"},
     # same with state-specific prices (state x code x month, national fallback)

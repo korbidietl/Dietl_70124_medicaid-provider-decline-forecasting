@@ -1,13 +1,13 @@
-"""Notebook 51: checks E1-E6 on the stored scores (nothing is refitted, nothing is excluded).
+"""Notebook 37: checks E1-E6 on the stored scores (nothing is refitted, nothing is excluded).
 
-Population as in notebook 49: healthy-at-t eligible rows of the test window (2023-07..2024-04), original label (70% drop), outcome categories O1 continued-activity decline, O2 intermittent activity,
+Population as in notebook 36: healthy-at-t eligible rows of the test window (2023-07..2024-04), original label (70% drop), outcome categories O1 continued-activity decline, O2 intermittent activity,
 O3 sustained disappearance (src/decomposition.py), monthly screening budget = top 10% of the scores within each origin month, clinician-cluster bootstrap (200 resamples, identical for every model and cut).
-Models: naive trend rule and tuned XGBoost (5%: notebook 18 scores; 50%: stored scores of notebook 45, seed mean).
+Models: naive trend rule and tuned XGBoost (5%: notebook 11 scores; 50%: stored scores of notebook 35, seed mean).
 E1  paired difference of recall / onset-event recall / lift between the tuned model and the naive rule per outcome category (the same resamples: a paired interval).
 E2  the outcome categories by baseline type (continuous vs intermittent), tenure band and baseline size: recall, onset-event recall, within-group lift.
 E3  profile of flagged vs unflagged onsets per outcome category (size, tenure, active months, months since zero, recent trend, billed codes).
 E4  episodes and estimated lost claim lines by outcome category (category of the first origin) and the loss captured at the first origin by risk / size / risk x size (budget 10%).
-E5  overlap of the outcome categories with the reporting status (a) / (b) / (c) and the criteria C0-C4 of notebook 35 (5% only).
+E5  overlap of the outcome categories with the reporting status (a) / (b) / (c) and the criteria C0-C4 of notebook 27 (5% only).
 E6  extended segmentation (list fixed in advance, ALL levels are reported): baseline type, tenure, size, billed codes, entity type, specialty family, provider type, state, origin month, and the
     outcome-defined cuts decline depth and decline speed (recall among positives only).
 Outcome-defined cuts (category, depth, speed) are not known at the prediction date; the others are.
@@ -21,7 +21,7 @@ from src import event_study_alt as es
 from src import strengths as st
 from src import thesis_style as ts
 from src.eval_report import Boot
-from src.paths import PROCESSED
+from src.paths import PROCESSED, tuned_model
 
 SC18 = PROCESSED / "18_scores" / "B_hist_group_code_p5"
 FEATS = ["active_12", "tenure_months", "months_since_zero", "n_hcpcs_mean_12", "state", "prvdr_type", "trend_3_12"]
@@ -73,14 +73,14 @@ def load_5(log=print):
         s = s[s.split == "test"][["provider_id", "month", "score"]].rename(columns={"score": col})
         s["month"] = _month(s.month)
         return s
-    df = sc("B0 naive rule (-trend_3_12)", "naive").merge(sc("S3 tuned xgboost C1", "tuned"), on=["provider_id", "month"])
+    df = sc("B0 naive rule (-trend_3_12)", "naive").merge(sc(tuned_model(SC18.name), "tuned"), on=["provider_id", "month"])
     out = pd.read_parquet(PROCESSED / "46_outcomes_p5.parquet", columns=["provider_id", "month", "cls70", "prev70"])
     out["month"] = _month(out.month)
     df = df.merge(out, on=["provider_id", "month"], how="left").rename(columns={"cls70": "cls"})
     df["pp"] = df.prev70.isin([1, 2, 3]).values
     df = _attach(df, 5)
     pan = es._panel_small(str(PROCESSED / "panel_p5.parquet")).sort_values(["provider_id", "month"]).reset_index(drop=True)
-    pan["c1"] = pan.groupby("provider_id").cl_total.shift(-1)                       # gap-free monthly grid (audit notebook 28)
+    pan["c1"] = pan.groupby("provider_id").cl_total.shift(-1)                       # gap-free monthly grid (audit notebook 21)
     df = df.merge(pan[["provider_id", "month", "c1"]], on=["provider_id", "month"], how="left")
     df["ratio1"] = df.c1 / df.cl_mean_12.astype(float)
     df = _finish(df)

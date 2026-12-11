@@ -1,7 +1,6 @@
-"""Hand-curated catalog of every feature built in this project (used, on hold or discarded) -> reports/feature_map/.
-
-One entry per feature. Computed columns (coverage, univariate signal, permutation importance, SHAP) are added by
-src/feature_map.py (notebook 17); nothing numeric in this file is used as a result except quotes of earlier runs in `insights`,
+"""Hand-curated catalog of every feature built in this project (used, on hold or discarded): definition, source, time basis and
+leakage status. Read by the leakage audit (src/timing_checks.py) and the availability table (src/ablation_groups.py). The feature
+map built from it is attached to the thesis. Nothing numeric in this file is used as a result except quotes of earlier runs in `insights`,
 each with its source (summary file).
 
 Unit = servicing NPI x origin month t. Target y = mean claim lines t+1..t+6 <= 30% of mean t-11..t AND last 3 horizon
@@ -9,9 +8,9 @@ months also <= 30%; onset table: only origins with trend_3_12 >= 0.8; floor cl_m
 """
 
 NB01 = "notebooks/01_build_panel.ipynb"
-NB01_ACT = f"{NB01} cell 6 (activity_unit SQL)"
-NB01_ENR = f"{NB01} cell 9 (enrollment_month SQL)"
-NB01_PAN = f"{NB01} cell 11 (panel SQL)"
+NB01_ACT = f"{NB01} cell 5 (activity_unit SQL)"
+NB01_ENR = f"{NB01} cell 7 (enrollment_month SQL)"
+NB01_PAN = f"{NB01} cell 8 (panel SQL)"
 MOD = "src/modeling.py"
 
 # data sources (short names used in the map)
@@ -50,7 +49,7 @@ def F(name, family, group, description, calculation, sources, defined_in, status
                         status=status, status_reason=status_reason, insights=insights, leakage_check=leakage, dtype=dtype))
 
 
-KP = "Keep (provisional)"      # best-model features start here; notebook 17 upgrades to "Keep" when the evidence rule holds
+KP = "Keep (provisional)"      # features of the reference model
 BEST_REASON = "in reference model (B+hist+group+code)"
 
 # =====================================================================================================================
@@ -156,9 +155,9 @@ F("trend_vs_state", "B", "peer / market context", "Own recent trend minus the st
   "Top-5 importance in the 1% billing-unit B run.")
 
 # =====================================================================================================================
-# hist (src/modeling.py:48) - notebook 11 cell 3
+# hist (src/modeling.py:48) - notebook 03 cell 3
 # =====================================================================================================================
-LOC_H = f"notebooks/11_features_group_code_hist.ipynb cell 3; {MOD}:48"
+LOC_H = f"notebooks/03_features_history_group_code.ipynb cell 3; {MOD}:48"
 F("cl_mean_24", "hist", "historical activity (level)", "Mean monthly claim lines over 24 months", "mean(cl_total) over t-23..t (NULL if < 24 months)", [SP, NDC], LOC_H, KP, BEST_REASON,
   "Coverage 75% (24 months of history needed).")
 F("level_12_vs_prev12", "hist", "trend", "Last 12 months vs. the 12 months before", "cl_mean_12 / mean(cl_total, t-23..t-12)", [SP, NDC], LOC_H, KP, BEST_REASON)
@@ -170,9 +169,9 @@ F("peak_gap_24", "hist", "trend", "Recent 3-month level vs. the highest 3-month 
   "Clearest univariate gradient of all added features: decline rate 4.6% in the lowest quintile -> 1.8% in the highest (train, Spearman -0.055; 11_features_group_code_hist_p5).")
 
 # =====================================================================================================================
-# group (src/modeling.py:50) - notebook 11 cells 5-6 (all servicing NPIs of the group, full data)
+# group (src/modeling.py:50) - notebook 03 cells 4-5 (all servicing NPIs of the group, full data)
 # =====================================================================================================================
-LOC_G = f"notebooks/11_features_group_code_hist.ipynb cells 5-6; {MOD}:50"
+LOC_G = f"notebooks/03_features_history_group_code.ipynb cells 4-5; {MOD}:50"
 F("g_cl_mean_12", "group", "billing structure", "Mean monthly claim lines of the clinician's current billing group (all its clinicians)",
   "group = billing NPI with most lines in the clinician's latest active month <= t; sum of group lines over t-11..t / 12", [SP], LOC_G, KP, BEST_REASON)
 F("g_trend", "group", "billing structure", "Recent trend of the whole billing group", "group lines t-2..t / 3 over group lines t-11..t / 12", [SP], LOC_G, KP, BEST_REASON)
@@ -191,9 +190,9 @@ F("g_new_share", "group", "billing structure", "Share of the group's clinicians 
 F("g_changed_6m", "group", "billing structure", "Clinician's main billing group changed in the last 6 months", "group(t) != group(t-6)", [SP], LOC_G, KP, BEST_REASON)
 
 # =====================================================================================================================
-# code (src/modeling.py:53) - notebook 11 cell 8 (national claim lines per HCPCS code, full data)
+# code (src/modeling.py:53) - notebook 03 cell 6 (national claim lines per HCPCS code, full data)
 # =====================================================================================================================
-LOC_C = f"notebooks/11_features_group_code_hist.ipynb cell 8; {MOD}:53"
+LOC_C = f"notebooks/03_features_history_group_code.ipynb cell 6; {MOD}:53"
 F("code_trend_w", "code", "peer / market context", "National trend of the clinician's HCPCS codes, weighted by the clinician's own volume",
   "sum_h w_h * (national lines t-2..t / 3) / (national lines t-11..t / 12) / sum_h w_h; codes with >= 1000 national lines/12m", [SP], LOC_C, KP, BEST_REASON)
 F("code_trend_top", "code", "peer / market context", "National trend of the clinician's main HCPCS code", "national trend of argmax_h w_h", [SP], LOC_C, KP, BEST_REASON)
@@ -204,11 +203,11 @@ F("trend_vs_code", "code", "peer / market context", "Own recent trend minus the 
   "Spearman -0.03 (train).")
 
 # =====================================================================================================================
-# nppes (src/modeling.py:31) - notebook 05 cell 7; npi_age_months derived in src/modeling.py
+# nppes (src/modeling.py:31) - notebook 04 cell 5; npi_age_months derived in src/modeling.py
 # =====================================================================================================================
-LOC_N = f"notebooks/05_features_nppes.ipynb cells 5, 7; {MOD}:31"
+LOC_N = f"notebooks/04_features_nppes.ipynb cells 4, 5; {MOD}:31"
 R_NPPES = ("No gain: 20% billing-unit run, test PR-AUC logit/RF/XGB 0.231/0.251/0.244 without vs 0.229/0.249/0.243 with NPPES, val worse "
-           ". Not re-tested at the servicing unit before notebook 17.")
+           ". Not re-tested at the servicing unit before the feature map.")
 SN = f"{SNAP}; blank records (= NPIs deactivated by 2026) leak the future -> those rows are dropped when the family is used (nppes_ok)"
 F("npi_age_months", "nppes", "provider characteristics", "Months since NPI enumeration", "date_diff(month, enumeration date, t)", [NPPES], LOC_N, "Discarded", R_NPPES,
   "Weak: decline rate nearly flat across NPI-age quintiles (05_features_nppes_p20).", SN)
@@ -225,9 +224,9 @@ F("gender", "nppes", "provider characteristics", "Sex code (individuals only)", 
   "Female 8.6% decline rate vs base 5.0% (billing unit, 20%).", SN, dtype="cat")
 
 # =====================================================================================================================
-# peer (src/modeling.py:35) - notebook 08 cell 5
+# peer (src/modeling.py:35) - notebook 05 cell 4
 # =====================================================================================================================
-LOC_P = f"notebooks/08_features_peer.ipynb cells 3, 5; {MOD}:35"
+LOC_P = f"notebooks/05_features_peer.ipynb cells 3, 4; {MOD}:35"
 R_PEER = ("No gain: C (= B + peer) vs B at the servicing unit, p5 test lift@10% 2.92/3.04/2.94 for both; billing-unit gain +0.005-0.009 PR-AUC "
           "within noise. Still formally listed as feature set C (src/modeling.py:81).")
 LP = "OK (peer values from month t; taxonomy from the NPPES snapshot, state = main_state computed over the full period 2018-2024)"
@@ -250,7 +249,7 @@ F("state_yoy_median", "peer", "state / county context", "Median year-over-year r
 # =====================================================================================================================
 # comp (src/modeling.py:43) - notebook 09 cells 3-4 (billing-NPI composition of each clinician)
 # =====================================================================================================================
-LOC_CP = f"notebooks/09_features_comp.ipynb cells 3-4; {MOD}:43"
+LOC_CP = f"notebooks/09_features_group_composition.ipynb cells 3-4; {MOD}:43"
 R_COMP = ("Built at the servicing unit but never evaluated in a model there (the earlier runs B + comp and C + comp predate the unit change). "
           "The billing-unit predecessor (srv_* rows) gave no gain.")
 NULL0 = "NULL when the filtered set is empty (should be 0); the 09 summary lists no coverage because it filters on the old srv_ prefixes."
@@ -268,7 +267,7 @@ F("top_bill_silent", "comp", "billing structure", "Main earlier billing NPI has 
   "Within the own-trend band 0.8-0.95, decline rate 7.2% if the top billing NPI went silent vs 5.0% overall (train, 09_features_comp_p5).")
 
 # billing-unit predecessors (unit = billing NPI; replaced by the bill_* versions)
-LOC_OLD = "notebooks/09_features_comp.ipynb, version before the unit change (not in the repository)"
+LOC_OLD = "earlier version of notebook 09 (not in this repository)"
 R_OLD = ("Superseded by the unit change. At the billing unit: B+comp 0.104/0.106/0.099 vs B 0.105/0.106/0.104 test PR-AUC (p5), "
          "|Spearman| <= 0.06, three features 12-24% coverage.")
 for name, desc in [("n_srv_3", "Servicing NPIs of a billing NPI active in the last 3 months"), ("n_srv_9", "Servicing NPIs active in t-11..t-3"),
@@ -280,9 +279,9 @@ for name, desc in [("n_srv_3", "Servicing NPIs of a billing NPI active in the la
       [SP], LOC_OLD, "Discarded", R_OLD)
 
 # =====================================================================================================================
-# context: state-month enrollment (src/modeling.py:72) - notebook 07 cells 9, 11
+# context: state-month enrollment (src/modeling.py:72) - notebook 06 cells 5, 6
 # =====================================================================================================================
-LOC_E = f"notebooks/07_features_context.ipynb cells 9, 11; {MOD}:72"
+LOC_E = f"notebooks/06_features_state_context.ipynb cells 5, 6; {MOD}:72"
 R_ENR = ("No gain, slightly worse: C+context vs C test PR-AUC 0.093/0.104/0.098 vs 0.103/0.108/0.106 (p5, billing unit). "
          "One value per state-month, cannot rank clinicians within a state.")
 LE = OK_LAG + "; uses final/updated report rows (revisions published later)"
@@ -295,7 +294,7 @@ F("enr_vs_max12", "context", "state context (enrollment / policy)", "Enrollment 
 F("apps_ratio_3_12", "context", "state context (enrollment / policy)", "New applications, last 3 vs. 12 months (state)", "mean(apps, 3m) / mean(apps, 12m), lagged 2m",
   [PI], LOC_E, "Discarded", R_ENR, "", LE)
 
-LOC_MC = "notebooks/07_features_context.ipynb cells 5, 11 (columns of context_state_month.parquet, removed from the registry)"
+LOC_MC = "notebooks/06_features_state_context.ipynb cells 3, 6 (columns of context_state_month.parquet, removed from the registry)"
 R_MC = "Empty in the test period: all AII monthly managed-care files end 2022-12."
 F("mc_comp_enrolled", "context_removed", "state context (enrollment / policy)", "Comprehensive managed-care enrollment (state)", "CountEnrolled, comprehensive MC, lagged 2m",
   [MC], LOC_MC, "Discarded", R_MC, "", OK_LAG)
@@ -309,7 +308,7 @@ F("mc_mltss_chg_3m", "context_removed", "state context (enrollment / policy)", "
   [MC], LOC_MC, "Discarded", R_MC, "", OK_LAG)
 F("mc_dq_comp", "context_removed", "data quality", "CMS data-usability flag of the comprehensive MC count", "dunusable flag, lagged 2m",
   [MC], LOC_MC, "Discarded", R_MC, "", OK_LAG, dtype="cat")
-LOC_DQ = "notebooks/07_features_context.ipynb cells 7, 11 (columns of context_state_month.parquet, removed from the registry)"
+LOC_DQ = "notebooks/06_features_state_context.ipynb cells 4, 6 (columns of context_state_month.parquet, removed from the registry)"
 R_DQ = "No univariate signal (decline rate 5.0% vs 4.7%)."
 LDQ = OK_LAG + "; flag construction of the source file unknown (z-scores may be normalised over the full period = look-ahead)"
 F("dq_share_flag", "context_removed", "data quality", "Share of the state's counties with any T-MSIS data-quality flag", "mean(dq_flag > 0) over counties, lagged 2m",
@@ -319,9 +318,9 @@ F("dq_share_claims_jump", "context_removed", "data quality", "Share of counties 
 F("dq_share_paid_jump", "context_removed", "data quality", "Share of counties with a paid-jump flag", "mean(dq_paid_jump), lagged 2m", [DQ], LOC_DQ, "Discarded", R_DQ, "", LDQ)
 
 # =====================================================================================================================
-# county (src/modeling.py:56) - notebook 12 cells 3, 5
+# county (src/modeling.py:56) - notebook 07 cells 3, 4
 # =====================================================================================================================
-LOC_CO = f"notebooks/12_features_county.ipynb cells 3, 5; {MOD}:56"
+LOC_CO = f"notebooks/07_features_county.ipynb cells 3, 4; {MOD}:56"
 R_CO = ("No signal: |Spearman| <= 0.014 (train); B+county vs B~county (same rows) test lift@10% 2.99/3.05/2.98 vs 2.95/3.07/2.95, "
         "PR-AUC XGB 0.1000 vs 0.1015 (p5).")
 LCO = f"{SNAP} (2026 address); no county = mostly NPIs deactivated by 2026 -> rows dropped (county_ok)"
@@ -339,10 +338,10 @@ F("county_npis", "county", "state / county context", "Number of NPIs located in 
   [HUD, NPPES], LOC_CO, "Discarded", R_CO, "", LCO)
 
 # =====================================================================================================================
-# dac (src/modeling.py:59) - notebook 14
+# dac (src/modeling.py:59) - feature-map family, not built in this repository
 # =====================================================================================================================
 F("age_est", "dac", "provider characteristics", "Estimated clinician age at t from the medical-school graduation year",
-  "year(t) + (month(t)-1)/12 - grd_yr + 27.5", [DAC], f"notebooks/14_features_dac.ipynb cells 3-4; {MOD}:59", "Discarded",
+  "year(t) + (month(t)-1)/12 - grd_yr + 27.5", [DAC], f"feature map only (not in this repository); {MOD}:59", "Discarded",
   "No gain on the same rows: B+dac vs B~dac test PR-AUC XGB 0.081 vs 0.084, RF 0.082 vs 0.081, logit 0.087 vs 0.088 (p5); only 45-49% of rows matched "
   "(15% in the >1000 band).",
   "U-shaped: < 35 years highest (4.2-4.5%), 45-60 lowest (1.6-1.9%), 70+ ~2%; full-exit rate flat ~0.2-0.3% for 55-75, so retirement is not a "
@@ -350,9 +349,9 @@ F("age_est", "dac", "provider characteristics", "Estimated clinician age at t fr
   f"{SNAP}; unmatched clinicians decline more (4.0% vs 2.2% train) = survivorship -> unmatched rows dropped (dac_ok)")
 
 # =====================================================================================================================
-# ctx: HRSA / FQHC / CRE county-month (src/modeling.py:63) - notebook 16
+# ctx: HRSA / FQHC / CRE county-month (src/modeling.py:63) - notebook 08
 # =====================================================================================================================
-LOC_X = f"notebooks/16_features_ctx.ipynb cells 3, 5; {MOD}:63"
+LOC_X = f"notebooks/08_features_health_resources.ipynb cells 3, 4; {MOD}:63"
 R_X = ("No gain: B+ctx vs B~county (same rows) test lift@10% 2.95/3.01/2.99 vs 2.96/3.07/2.95; |Spearman| <= 0.005 for HPSA/MUA/FQHC, ~0.01 for CRE (p5). "
        "First run invalid (all-zero columns from a CSV parsing bug), replaced.")
 LX = ("Partly snapshot: designation/withdrawal dates are used as of t, but the HPSA score is today's score and designations withdrawn "
@@ -377,9 +376,9 @@ F("cre_pred0", "ctx", "state / county context", "Share of county population with
   SNAP + " (single CRE vintage)")
 
 # =====================================================================================================================
-# price / sprice (src/modeling.py:67, :70) - notebook 11 cells 10, 12
+# price / sprice (src/modeling.py:67, :70) - notebook 03 cells 7, 8
 # =====================================================================================================================
-LOC_PR = f"notebooks/11_features_group_code_hist.ipynb cell 10; {MOD}:67"
+LOC_PR = f"notebooks/03_features_history_group_code.ipynb cell 7; {MOD}:67"
 R_PR = "No gain: B+price test lift@10% 2.86/2.97/2.98 vs B 2.92/3.04/2.94; |Spearman| <= 0.02 (p5)."
 F("price_trend_w", "price", "price / reimbursement", "National paid per claim line of the own codes, last 3 vs 12 months (volume-weighted)",
   "sum_h wp_h * clip(p3_h / p12_h, 0.2, 5) / sum wp_h; paid rows >= 5e7 excluded", [SP], LOC_PR, "Discarded", R_PR)
@@ -389,7 +388,7 @@ F("price_trend_top", "price", "price / reimbursement", "National price trend of 
 F("price_fall_share", "price", "price / reimbursement", "Share of own paid volume in codes whose national price falls (< 0.95)", "sum wp_h [trend < 0.95] / sum wp_h",
   [SP], LOC_PR, "Discarded", R_PR, "Coverage 40%: " + NULL0.split(";")[0])
 F("price_cover", "price", "data quality", "Share of own paid volume in codes with a national price trend", "sum wp_h [defined] / sum wp_h", [SP], LOC_PR, "Discarded", R_PR)
-LOC_SP = f"notebooks/11_features_group_code_hist.ipynb cell 12; {MOD}:70"
+LOC_SP = f"notebooks/03_features_history_group_code.ipynb cell 8; {MOD}:70"
 R_SP = "No gain: B+sprice test lift@10% 2.91/3.02/2.97 vs B 2.92/3.04/2.94; |Spearman| <= 0.013 (p5)."
 LSP = "OK (prices up to t); state from the HUD bridge (2026) or main_state (full-period)"
 F("sprice_trend_w", "sprice", "price / reimbursement", "As price_trend_w with state x code prices (national fallback if < 300 lines)", "see price_trend_w, state-level",
@@ -411,22 +410,22 @@ F("revoked_in_horizon", "diagnostic", "leakage diagnostics", "Revocation effecti
 F("covid_window", "diagnostic", "leakage diagnostics", "Origin whose t-11..t+6 window touches Mar-Jun 2020", "t between 2019-09 and 2021-05", ["calendar"], NB01_PAN, "Discarded",
   "Diagnostic only: constant False in val/test, so it cannot help out of sample; defined through the horizon.",
   "Feb-2020 origins: 12% decline rate; COVID-window origins ~1.1x over-represented among declines.", "Calendar flag defined through the horizon", dtype="bin")
-F("nppes_ok", "diagnostic", "leakage diagnostics", "NPPES record has traits (not blank)", "entity_type IS NOT NULL", [NPPES], "notebooks/05_features_nppes.ipynb cell 7",
+F("nppes_ok", "diagnostic", "leakage diagnostics", "NPPES record has traits (not blank)", "entity_type IS NOT NULL", [NPPES], "notebooks/04_features_nppes.ipynb cell 5",
   "Discarded", R_LEAK + " Used only as a row filter.", "Blank records decline at 12.3% vs 5.0% (lift 2.5; 1.3% of train rows, 20% billing unit).",
   "LEAK: blank = NPI deactivated before Feb 2026", dtype="bin")
-F("deact_in_horizon", "diagnostic", "leakage diagnostics", "NPI deactivated in t+1..t+6", "t < deact_date <= t+6", [NPPES_D], "notebooks/05_features_nppes.ipynb cell 9",
+F("deact_in_horizon", "diagnostic", "leakage diagnostics", "NPI deactivated in t+1..t+6", "t < deact_date <= t+6", [NPPES_D], "notebooks/04_features_nppes.ipynb cell 6",
   "Discarded", R_LEAK, "Explains only 0.4% of positives (05_features_nppes_p20).", "LEAK: future window", dtype="bin")
-F("county_ok", "diagnostic", "leakage diagnostics", "Clinician has a county in the HUD bridge", "county_fips IS NOT NULL", [HUD], "notebooks/12_features_county.ipynb cell 5",
+F("county_ok", "diagnostic", "leakage diagnostics", "Clinician has a county in the HUD bridge", "county_fips IS NOT NULL", [HUD], "notebooks/07_features_county.ipynb cell 4",
   "Discarded", R_LEAK + " Used only as a row filter.", "No county: decline rate 4.2% vs 3.2% (train), 5.5% vs 2.9% (val); not in test.",
   "LEAK: missing county = deactivated by 2026", dtype="bin")
 F("dac_ok", "diagnostic", "leakage diagnostics", "Clinician matched to DAC with a plausible graduation year", "1940 <= grd_yr <= 2024", [DAC],
-  "notebooks/14_features_dac.ipynb cell 4", "Discarded", R_LEAK + " Used only as a row filter.", "Unmatched: 4.0% vs 2.2% (train), 4.0% vs 3.0% (test).",
+  "feature map only (not in this repository)", "Discarded", R_LEAK + " Used only as a row filter.", "Unmatched: 4.0% vs 2.2% (train), 4.0% vs 3.0% (test).",
   "LEAK: survivorship of the 2026 DAC file", dtype="bin")
 F("fut_dq_flag", "diagnostic", "leakage diagnostics", "Worst state share of flagged counties in t+1..t+6", "max(dq_share_flag) over t+1..t+6", [DQ],
-  "notebooks/07_features_context.ipynb cell 13", "Discarded", R_LEAK + " Label-noise diagnostic.", "10-25% flagged: 9.0% vs 4.5% decline rate (train, 2% of rows).",
+  "notebooks/06_features_state_context.ipynb cell 7", "Discarded", R_LEAK + " Label-noise diagnostic.", "10-25% flagged: 9.0% vs 4.5% decline rate (train, 2% of rows).",
   "LEAK: future window")
 F("fut_dq_claims_jump", "diagnostic", "leakage diagnostics", "Worst state share of claims-jump counties in t+1..t+6", "max(dq_share_claims_jump) over t+1..t+6", [DQ],
-  "notebooks/07_features_context.ipynb cell 13", "Discarded", R_LEAK + " Label-noise diagnostic.", "", "LEAK: future window")
+  "notebooks/06_features_state_context.ipynb cell 7", "Discarded", R_LEAK + " Label-noise diagnostic.", "", "LEAK: future window")
 
 
 # =====================================================================================================================
@@ -439,13 +438,13 @@ OTHER_COLUMNS = [
     ("fut_mean, fut_end_mean, fut_n, ratio_fut_base, ratio_end_base", NB01_PAN, "target construction (future); ratio_fut_base only feeds vol_recall"),
     ("y, y_exit", NB01_PAN, "target / exit sub-target"),
     ("eligible, split, first_revocation", NB01_PAN, "row eligibility, chronological split, revocation date"),
-    ("main_state", f"{NB01} cell 11 (ms CTE)", "join key (state with most enrolled days 2018-2024; uses the full period)"),
-    ("nppes_found, deact_in_file, deactivated_by_2026, taxonomy_code_full, enum_date, zip5, practice_state", "notebooks/05_features_nppes.ipynb cells 7, 9",
+    ("main_state", f"{NB01} cell 8 (ms CTE)", "join key (state with most enrolled days 2018-2024; uses the full period)"),
+    ("nppes_found, deact_in_file, deactivated_by_2026, taxonomy_code_full, enum_date, zip5, practice_state", "notebooks/04_features_nppes.ipynb cells 5, 6",
      "NPPES keys / diagnostics (zip5 feeds nothing, county comes from the HUD bridge)"),
-    ("county_fips", "notebooks/12_features_county.ipynb cell 5", "join key for notebook 16"),
-    ("grd_yr, in_dac", "notebooks/14_features_dac.ipynb cell 4", "input of age_est / diagnostic"),
+    ("county_fips", "notebooks/07_features_county.ipynb cell 4", "join key for notebook 08"),
+    ("grd_yr, in_dac", "feature map only (not in this repository)", "input of age_est / diagnostic"),
     ("n_servicing_mean_12, top_servicing_share, top_servicing_share_12", "notebook 01 before the unit change", "renamed to n_billing_mean_12 / top_billing_share(_12)"),
-    ("s_naive_recent, p_logistic (scores)", "notebook 02", "model scores, not features"),
+    ("s_naive_recent, p_logistic (scores)", "notebook 10", "model scores, not features"),
 ]
 
 # Sources reviewed, no feature built

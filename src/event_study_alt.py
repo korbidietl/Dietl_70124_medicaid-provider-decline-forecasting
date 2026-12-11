@@ -1,4 +1,4 @@
-"""Alternative target: a sustained decline must not end in a complete stop (notebook 46; 5% sample, all eligible origins = model_table_any).
+"""Alternative target: a sustained decline must not end in a complete stop (notebook 33; 5% sample, all eligible origins = model_table_any).
 
 Original label (notebook 01): y = 1 if mean claim lines over t+1..t+6 <= theta x baseline AND mean over t+4..t+6 <= theta x baseline, theta = 1 - drop.
 Alternative ("non-zero"): the same two conditions AND the mean over t+4..t+6 is not zero (ratio_end_base > 0), i.e. the clinician is still published in at least one of the
@@ -8,7 +8,7 @@ Rows that meet the original conditions but have ratio_end_base == 0 ("complete s
 consecutive eligible origins; excluded rows can be neither onset nor control.
 Thresholds: drop 0.5 / 0.6 / 0.7 = future mean at most 50% / 40% / 30% of the clinician's baseline (cl_mean_12). theta is computed as 1 - drop exactly as in notebook 01, so the
 original label at drop 0.7 reproduces the stored y.
-Functions: label_counts (positives, onsets, prevalence and excluded stops per threshold, split and scope), event_curves_alt (same event study as notebook 26 for a chosen drop and
+Functions: label_counts (positives, onsets, prevalence and excluded stops per threshold, split and scope), event_curves_alt (same event study as notebook 20 for a chosen drop and
 variant), and the three plots.
 """
 import functools
@@ -254,7 +254,7 @@ def plot_compare(results, path):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# competing outcomes (notebook 46, second part)
+# competing outcomes (notebook 33, second part)
 # ---------------------------------------------------------------------------------------------------------------------
 CLASS_NAMES = {0: "no decline", 1: "decline, continued service (all 3 last months > 0)", 2: "decline, intermittent (1-2 of the last 3 months zero)", 3: "complete stop (all 3 last months zero)"}
 CLASS_SHORT = {1: "continued service", 2: "intermittent", 3: "complete stop"}
@@ -270,7 +270,7 @@ def outcome_table(panel_path, any_path, drops=DROPS):
     a = _duck(f"""SELECT provider_id, month, split, COALESCE(trend_3_12 >= 0.8, FALSE) AS healthy, ratio_fut_base AS f, ratio_end_base AS e
                   FROM read_parquet('{any_path}') WHERE ratio_fut_base IS NOT NULL AND ratio_end_base IS NOT NULL""")
     pan = _panel_small(str(panel_path)).sort_values(["provider_id", "month"]).reset_index(drop=True)
-    g = pan.groupby("provider_id").cl_total                      # gap-free monthly grid (audit notebook 28): row offsets = month offsets
+    g = pan.groupby("provider_id").cl_total                      # gap-free monthly grid (audit notebook 21): row offsets = month offsets
     pan = pan.assign(c4=g.shift(-4), c5=g.shift(-5), c6=g.shift(-6))
     a["month"] = pd.to_datetime(a.month).astype("datetime64[ns]")
     df = a.merge(pan[["provider_id", "month", "c4", "c5", "c6"]], on=["provider_id", "month"], how="left")
@@ -358,7 +358,7 @@ def plot_class_counts(counts, path):
 
 
 def event_curves_cls(panel_path, out, drop, target, k_pre=12, k_post=12, first_t="2019-01-01", seed=42):
-    """Event study (as notebook 26) for onsets of outcome class `target` (1, 2 or 3): onset = origin in that class whose previous consecutive eligible origin is class 0;
+    """Event study (as notebook 20) for onsets of outcome class `target` (1, 2 or 3): onset = origin in that class whose previous consecutive eligible origin is class 0;
     control = class-0 origins whose previous consecutive origin is class 0, up to CTRL_RATIO per onset and origin month."""
     th = theta_of(drop)
     key = int(round(drop * 100))

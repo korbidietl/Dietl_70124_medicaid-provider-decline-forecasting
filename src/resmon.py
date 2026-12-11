@@ -1,4 +1,4 @@
-"""Runtime and memory tracking for long runs (large-sample run, notebooks 45+).
+"""Runtime and memory tracking for long runs (large-sample run, notebooks 35+).
 
 Tracker samples the resident memory (RSS) of this process tree and the free system memory every few seconds into a csv, and records one row per task
 (seconds, peak RSS during the task, process peak so far, minimum free system memory). Use as

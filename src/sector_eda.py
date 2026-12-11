@@ -1,4 +1,4 @@
-"""Sector split of the COVID-window bump in decline onsets and of claim lines (notebook 26, section 26c).
+"""Sector split of the COVID-window bump in decline onsets and of claim lines (notebook 20).
 
 Sector = clinician's primary NPPES taxonomy code (taxonomy_code_full of features_nppes), grouped by NUCC code prefix (SECTOR_RULES, first match wins).
 This is a hand-made grouping, not a validated classification: the summary lists the most frequent taxonomy families inside every sector so it can be checked.

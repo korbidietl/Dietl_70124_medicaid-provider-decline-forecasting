@@ -1,4 +1,4 @@
-"""EDA of the target and of revocations on the CURRENT setup (servicing NPI, floor 50; notebook 26).
+"""EDA of the target and of revocations on the CURRENT setup (servicing NPI, floor 50; notebook 20).
 
 Data: model_table_any{TAG}.parquet = all eligible origins with a defined target (also origins that are already falling, so decline episodes stay unbroken).
 Definitions
@@ -192,7 +192,7 @@ def plot_revocations(r, path):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Original vs COVID market-adjusted target (notebook 26, comparison section). Same functions, second data file (model_table_any{TAG}c).
+# Original vs COVID market-adjusted target (notebook 20). Same functions, second data file (model_table_any{TAG}c).
 LAB_O, LAB_C = "original", "COVID-adjusted"
 
 
@@ -229,7 +229,7 @@ def plot_timing_compare(r0, r1, path):
     ax[2].set(title="Onset rate by calendar month of the origin", ylabel="%", xticks=range(1, 13), xticklabels=MONTH_NAMES)
     ax[2].tick_params(axis="x", labelrotation=60)
     ax[2].legend()
-    fig.text(0.01, -0.02, "Shaded: Mar-Jun 2020; train / validation / test origin windows tinted blue / orange / green. Adjusted = national Mar-Jun 2020 activity rescaled to the Feb-Jul 2020 linear path (notebook 24).",
+    fig.text(0.01, -0.02, "Shaded: Mar-Jun 2020; train / validation / test origin windows tinted blue / orange / green. Adjusted = national Mar-Jun 2020 activity rescaled to the Feb-Jul 2020 linear path (notebook 16).",
              fontsize=8, color="#444")
     fig.tight_layout()
     fig.savefig(path, dpi=130, bbox_inches="tight")

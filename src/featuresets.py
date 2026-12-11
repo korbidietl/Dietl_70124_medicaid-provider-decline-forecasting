@@ -1,4 +1,4 @@
-"""Feature-set screening functions (also used by notebooks 22 and 48).
+"""Feature-set screening functions (also used by notebooks 13 and 34).
 
 Runs:
   - forward:      best set (B + hist + group + code) + one family
@@ -6,8 +6,8 @@ Runs:
   - combinations:  best set + all 5 external families (nppes, peer, context, county, ctx); best set + 3 extra own-history families (comp, price, sprice); full set
   - synergy:       joint gain minus the sum of the single gains (paired bootstrap CI)
   - seed noise:    the reference refitted with other seeds
-All runs: the same rows (nppes_ok and county_ok, as notebook 17), XGBoost with the default hyperparameters; key runs also with the tuned
-parameters of notebook 18 (no new search). Family dac is not included.
+All runs: the same rows (nppes_ok and county_ok), XGBoost with the default hyperparameters; key runs also with the tuned
+parameters of notebook 11 (no new search). Family dac is not included.
 Uses src/feature_map.py (loading, design matrix) and src/imbalance.py (metrics, XGBoost, bootstrap) without changing them.
 """
 import json

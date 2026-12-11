@@ -1,11 +1,11 @@
 """Execute notebooks from the command line, with parameter lines overwritten in memory.
 
-    python run_all.py --pct 5 --steps 01 05 07 08 09 11 12 14 16     # panel and feature tables of the 5% sample
-    python run_all.py --pct 5 --steps 18 20                          # models
-    python run_all.py --steps 50                                     # thesis figures
-    python run_all.py --pct 5 --steps 17 --set N_BOOT=50             # override any other parameter line
+    python run_all.py --pct 5 --steps 01 03 04 05 06 07 08 09        # panel and feature tables of the 5% sample
+    python run_all.py --pct 5 --steps 10 11 12                       # baseline and models
+    python run_all.py --steps 38                                     # thesis figures
+    python run_all.py --pct 5 --steps 11 --set N_BOOT=50             # override any other parameter line
 
-Step ids are the number prefixes of the files in notebooks/ (01, 24b, ...). Notebooks run inside notebooks/ with the
+Step ids are the number prefixes of the files in notebooks/ (01, 02, ... 38). Notebooks run inside notebooks/ with the
 kernel `python3`, in the order given, and write their own results to data/ and reports/. Executed copies are not saved.
 """
 import argparse

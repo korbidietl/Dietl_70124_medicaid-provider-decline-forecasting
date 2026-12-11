@@ -1,4 +1,4 @@
-"""Evaluation of the stored scores of notebooks 18 and 23 (notebook 30); nothing is refitted.
+"""Evaluation of the stored scores of notebooks 11 and 15 (notebook 24); nothing is refitted.
 
 Primary metrics: PR-AUC and lift@10% (flag the 10% highest scores of the test rows). Secondary: F1 and balanced accuracy (BA) at thresholds chosen on VALIDATION
 (F1-optimal / BA-optimal) and applied unchanged to test. All 95% intervals: clinician-cluster bootstrap (resample clinicians with all their months), the same
@@ -196,7 +196,7 @@ def plot_volume(curves, bands, vt, path, main):
 
 
 def onset_mask(any_path, dt):
-    """True for rows whose previous consecutive eligible origin of the clinician is NOT positive (first origin of a decline), aligned with dt (as in notebook 29)."""
+    """True for rows whose previous consecutive eligible origin of the clinician is NOT positive (first origin of a decline), aligned with dt (as in notebook 25)."""
     import duckdb
     prev = duckdb.connect().execute(f"""WITH b AS (SELECT provider_id, month, LAG(month) OVER w AS m_prev, LAG(CAST(y AS INTEGER)) OVER w AS y_prev
                                                    FROM read_parquet('{any_path}') WINDOW w AS (PARTITION BY provider_id ORDER BY month))

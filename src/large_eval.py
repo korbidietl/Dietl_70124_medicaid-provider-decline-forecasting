@@ -1,9 +1,9 @@
-"""Evaluation of the large-sample run from the stored scores (notebook 45); nothing is refitted.
+"""Evaluation of the large-sample run from the stored scores (notebook 35); nothing is refitted.
 
 Models (test rows, scores of src/large_model.py): naive rule (-trend_3_12), elastic-net logistic regression, original XGBoost, tuned XGBoost and tuned XGBoost + external
 families (both as the mean score of the available seeds; every single seed is reported in the seed table).
 Evaluation sets: all test rows and first-origin rows (previous consecutive ELIGIBLE origin of the clinician is not positive; computed from model_table_any; evaluation-only,
-uses the label of t-1; same definition as notebook 29).
+uses the label of t-1; same definition as notebook 25).
 Metrics: PR-AUC (point estimate = sklearn average precision; PR-AUC / prevalence), lift@10%, recall@10%, share of lost claim volume in the top 10%, F1 and balanced accuracy at
 the thresholds that are optimal on the FULL validation set (applied unchanged to test), flagged share.
 Uncertainty: clinician-cluster bootstrap, B resamples, identical resamples for every model (paired differences). Implemented with per-clinician multiplicity weights on the

@@ -1,4 +1,4 @@
-"""Event study around decline onsets (notebook 26, section 26d): how do claim lines behave before and after y turns from 0 to 1?
+"""Event study around decline onsets (notebook 20): how do claim lines behave before and after y turns from 0 to 1?
 
 Event = onset origin t (same definition as target_eda.episodes: consecutive eligible origin months, y_prev = 0, y = 1). Event time k = month relative to t
 (k = 0 is the origin month; the label horizon is k = 1..6).

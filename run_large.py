@@ -4,8 +4,8 @@
     python run_large.py --build-ladder 50 --model-ladder 50
 
 Phase 0 - smoke test (about 10 min): the whole modelling path on the existing 5% tables, so code errors show up before the long build; if it fails the build still runs
-          but modelling is skipped. Also gives a 5% runtime / memory baseline and a cross-check against notebook 23.
-Phase A - build the feature tables on the biggest sample that works:   ladder 80 -> 60 -> 50 -> 40  (run_all notebooks 01 05 07 08 12 16 11, one process per step).
+          but modelling is skipped. Also gives a 5% runtime / memory baseline and a cross-check against notebook 15.
+Phase A - build the feature tables on the biggest sample that works:   ladder 80 -> 60 -> 50 -> 40  (run_all notebooks 01 04 06 05 07 08 03, one process per step).
           A step that fails (error, timeout, memory kill) sends the build to the next smaller sample; steps whose output files already exist are skipped (resume).
 Phase B - fit and score the four configurations (src/large_model.py) on the biggest sample that works: ladder 80 -> 60 -> 50 -> 40, each rung limited to the sample that
           was built (the tables of a bigger sample are filtered by hash, no rebuild). A rung is abandoned when it exceeds its time limit or the memory watchdog fires, when the
@@ -35,8 +35,8 @@ from src.paths import INTERIM, PROCESSED  # noqa: E402
 from src.resmon import GB, tree_rss  # noqa: E402
 
 PY = sys.executable
-BUILD_STEPS = ["01", "05", "07", "08", "12", "16", "11"]                       # dependency order (08 needs 05, 16 needs 12)
-STEP_FAMS = {"05": ["nppes"], "07": ["context"], "08": ["peer"], "12": ["county"], "16": ["ctx"], "11": ["hist", "group", "code"]}
+BUILD_STEPS = ["01", "04", "06", "05", "07", "08", "03"]                       # dependency order (05 needs 04, 08 needs 07)
+STEP_FAMS = {"04": ["nppes"], "06": ["context"], "05": ["peer"], "07": ["county"], "08": ["ctx"], "03": ["hist", "group", "code"]}
 ATTEMPT_MAX_H = {80: 6.0, 70: 5.0, 60: 4.5, 50: 3.5, 40: 3.0, 30: 2.5}          # time limit of one modelling rung
 MIN_START_H = {80: 3.0, 70: 2.75, 60: 2.25, 50: 1.75, 40: 1.25, 30: 1.0}         # do not start a rung with less time than this left
 

@@ -1,4 +1,4 @@
-"""Checks of the prediction target and timing (notebook 28).
+"""Checks of the prediction target and timing (notebook 21).
 
 Q1  Is the model predicting a FUTURE decline rather than detecting one that has already begun? What is known at the prediction date?
     - split_timeline        calendar windows per split (feature window, label window, embargo) computed from the model table
@@ -354,7 +354,7 @@ def plot_schemes(res, models, path):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Q1e onset-only evaluation: separate true onsets from rows whose decline the previous month's label had already flagged (notebook 29)
+# Q1e onset-only evaluation: separate true onsets from rows whose decline the previous month's label had already flagged (notebook 25)
 # ---------------------------------------------------------------------------------------------------------------------
 GROUPS = ("all rows", "onset rows (previous month not positive)", "continuation rows (previous month positive)")
 
